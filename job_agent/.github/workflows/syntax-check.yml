@@ -1,0 +1,18 @@
+# This repo's actual runtime (webhook + scheduler) runs as an always-on Render service —
+# see render.yaml and README.md — because WhatsApp button replies need a live endpoint that
+# GitHub Actions (which only runs on a schedule/trigger, then exits) can't provide.
+#
+# This workflow just does a cheap sanity check on every push: does everything still import
+# and compile cleanly. It is NOT the deployment mechanism.
+name: syntax-check
+on: [push]
+jobs:
+  compile-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: python -m py_compile app.py main.py src/*.py src/sources/*.py

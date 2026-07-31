@@ -1,0 +1,39 @@
+# Render Blueprint — free tier web service.
+# Render's free web services sleep after ~15 min of no HTTP traffic and wake on the next
+# request (with a ~30-60s cold-start delay), AND restart with a fresh, empty filesystem each
+# time they wake or redeploy — persistent disks are a paid add-on, not available on the free
+# plan. Practical implications:
+#   - The APScheduler-driven scan cycle only actually fires while the service is awake.
+#   - seen_jobs.db (dedupe store) resets on every restart, which would cause duplicate
+#     WhatsApp alerts after each sleep/wake cycle.
+# Fix for both: run a free uptime pinger (e.g. UptimeRobot hitting GET / every 5 min) so the
+# service never goes idle long enough to spin down. As long as it stays up, seen_jobs.db
+# persists for the life of that running instance (it only resets on an actual redeploy).
+# See README for the exact UptimeRobot setup steps.
+services:
+  - type: web
+    name: job-application-agent
+    env: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: WHATSAPP_ACCESS_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        sync: false
+      - key: WHATSAPP_VERIFY_TOKEN
+        sync: false
+      - key: WHATSAPP_RECIPIENT_NUMBER
+        sync: false
+      - key: HUNTER_API_KEY
+        sync: false
+      - key: GMAIL_ADDRESS
+        sync: false
+      - key: GMAIL_APP_PASSWORD
+        sync: false
+      - key: SCAN_INTERVAL_MINUTES
+        value: "3"
+      - key: DATABASE_PATH
+        value: "/app/data/seen_jobs.db"

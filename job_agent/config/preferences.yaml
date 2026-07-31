@@ -1,0 +1,74 @@
+# Search + notification + apply preferences.
+
+work_mode:
+  remote: true
+  hybrid: true
+  onsite: false
+
+locations:
+  - "Any (Remote)"
+  - "New Delhi, India"
+  - "India"
+
+apply_once_per_company: true
+
+company_blacklist: []
+title_blacklist:
+  - "Sales"
+  - "Marketing Intern"
+
+# How often the orchestrator runs a full scan across all sources, in minutes.
+scan_interval_minutes: 3
+
+whatsapp:
+  user_number: "+919589211541"   # where the bot sends alerts and asks for confirmation/OTP
+
+sources:
+  # --- Vacancy discovery: public listings / official APIs only, safe to poll frequently ---
+  work_at_a_startup:
+    enabled: true
+    base_url: "https://www.workatastartup.com"
+  surely_remote:
+    enabled: true
+    base_url: "https://surelyremote.com"
+  greenhouse_lever:
+    enabled: true
+    # Add specific company slugs you want watched, e.g. Greenhouse: "stripe" -> boards-api.greenhouse.io/v1/boards/stripe/jobs
+    # Lever: "netflix" -> api.lever.co/v0/postings/netflix
+    greenhouse_companies: []
+    lever_companies: []
+
+  # --- REMOVED from the active pipeline (2nd revision) ---
+  # LinkedIn, Naukri, Instahyre, and Hirist all explicitly ban bots and/or run active
+  # anti-bot detection. Per your request, they're disabled and no longer scanned/applied to.
+  # The .py modules for them still exist in src/sources/ for reference (in case you ever
+  # want to re-enable one knowingly) but orchestrator.py no longer imports or calls them.
+  linkedin:
+    enabled: false
+  naukri:
+    enabled: false
+  instahyre:
+    enabled: false
+  hirist:
+    enabled: false
+
+  # "Shyft" could not be confidently identified as a job board matching these roles.
+  # Left disabled — enable and fill in base_url once confirmed.
+  shyft:
+    enabled: false
+    base_url: null
+
+# --- Direct HR/recruiter email outreach (replaces portal auto-apply) ---
+# For each new matching vacancy: find a recruiter/HR/hiring-manager contact at the company,
+# tailor + render the resume as a PDF, then ask you on WhatsApp before sending anything.
+# Note: true "referrals" (an employee vouching for you internally) require a real personal
+# relationship and can't be automated — this is the closest automatable equivalent: direct,
+# personalized outreach instead of dropping into an ATS's applicant pile.
+email_outreach:
+  enabled: true
+  subject_template: "{role} — {your_name}"
+  # Generic fallback addresses tried if Hunter.io can't find a named contact.
+  fallback_patterns: ["careers@{domain}", "hr@{domain}", "jobs@{domain}", "talent@{domain}"]
+  # Below this Hunter.io confidence score (0-100), the contact is flagged as "unverified
+  # guess" in the WhatsApp preview so you can decide whether it's worth sending to.
+  min_confidence_to_autoflag_verified: 70

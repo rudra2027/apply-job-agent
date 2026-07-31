@@ -1,0 +1,166 @@
+# Structured resume profile — used as the source-of-truth the LLM tailors per job description.
+# Edit freely; this is generated from Adarsh_Gour_ForwardDeployedEngineer.pdf.
+
+personal:
+  full_name: "Adarsh Gour"
+  headline: "Forward Deployed Engineer | Senior DevOps Engineer — LLM Systems, RAG, Multi-Agent, AWS/Azure/GCP"
+  phone: "+91-9131394176"
+  email: "Adarsh.ag15@gmail.com"
+  location: "New Delhi, India"
+  linkedin: "linkedin.com/in/adarsh-gour-25481b170"
+  github: "github.com/rudra2027/SliceMatic"
+  portfolio: "adarshgourportfolio.netlify.app"
+  whatsapp_number: "+91-9589211541"   # used by the agent to reach you, distinct from resume phone
+
+summary: >
+  Senior DevOps Engineer with 4+ years operating production infrastructure across AWS, Azure, and GCP,
+  currently pairing that depth with Forward Deployed Engineering training (FDE Academy, in progress)
+  covering client-facing discovery, RAG, and multi-agent systems. Built and operate HIPAA-compliant,
+  AI-driven radiology infrastructure at Carpl.ai across on-prem Kubernetes, EKS, and AKS, cutting
+  deployment time 60% and storage costs 40%. Currently running FDE Academy's PizzaFlow discovery
+  engagement — translating a real client's ambiguous requirements into a structured technical
+  specification. Open to Forward Deployed Engineer / Applied AI Engineer roles that combine
+  infrastructure ownership with client-facing solution delivery.
+
+target_roles:
+  - "DevOps Engineer"
+  - "Platform Engineer"
+  - "Site Reliability Engineer"
+  - "SRE"
+  - "MLOps Engineer"
+  - "AIOps Engineer"
+  - "Forward Deployed Engineer"
+  - "Applied AI Engineer"
+
+skills:
+  forward_deployed_ai:
+    - "Client-facing discovery & scoping"
+    - "Requirements-to-technical-spec translation"
+    - "RAG"
+    - "Multi-agent workflows"
+    - "Multimodal models"
+    - "LangChain"
+    - "Google AI Studio"
+    - "Google Colab"
+    - "n8n workflow automation"
+    - "Vercel"
+    - "Supabase"
+    - "Replit (API generation)"
+  cloud:
+    - "AWS (EKS, ECS, ECR, CloudWatch, AMI, S3, IAM)"
+    - "Azure (AKS, Key Vault, Workload Identity)"
+    - "GCP"
+  containers_orchestration:
+    - "Kubernetes (on-prem + managed)"
+    - "Docker"
+    - "Helm"
+    - "CRI-O"
+    - "Longhorn"
+    - "NFS-Ganesha"
+    - "containerd"
+  iac_automation:
+    - "Terraform"
+    - "Ansible"
+    - "Packer"
+    - "Bash"
+    - "Python"
+  cicd:
+    - "Jenkins (parallel builds, matrix, dynamic params)"
+    - "Bamboo"
+    - "GitOps"
+    - "ArgoCD"
+  observability:
+    - "Prometheus"
+    - "Grafana"
+    - "Datadog"
+    - "OpenTelemetry"
+    - "ELK Stack"
+    - "Site24x7"
+    - "Filebeat"
+    - "Logstash"
+  security_compliance:
+    - "HIPAA"
+    - "VAPT"
+    - "WAF"
+    - "AWS Shield"
+    - "IAM/SCP"
+    - "SonarQube"
+    - "Rapid7"
+    - "CrowdStrike"
+    - "SSL/TLS"
+    - "HAProxy"
+  databases_servers:
+    - "MySQL"
+    - "PostgreSQL"
+    - "Tomcat"
+    - "Apache"
+    - "Nginx"
+  other:
+    - "MLOps"
+    - "Prefect v3"
+    - "JMeter"
+    - "Chaos Engineering"
+    - "SRE"
+    - "Linux Administration"
+
+experience:
+  - title: "Senior DevOps Engineer"
+    company: "Carpl.ai"
+    dates: "Dec 2025 – Present"
+    bullets:
+      - "Own multi-cloud infrastructure across AWS, Azure, and GCP for an AI-driven radiology platform serving enterprise healthcare clients, maintaining HIPAA compliance across all environments."
+      - "Operate an 11-node on-premises Kubernetes cluster (CRI-O + NVIDIA GPU drivers), resolving GPU visibility, Longhorn storage scheduling, and node-affinity issues to sustain 99.9% workload availability."
+      - "Built end-to-end Terraform + Jenkins CI/CD pipelines with parallel execution, matrix builds, and dynamic parameterization, cutting deployment time 60% and enabling audit-ready releases."
+      - "Designed and deployed a containerized NFS-Ganesha storage solution to replace cloud-native storage, cutting cloud storage costs 40% with zero-downtime migration."
+      - "Automated golden image creation with Packer for AWS AMIs, Azure VHDs, and GCP images, standardizing provisioning and eliminating configuration drift."
+      - "Built and shipped a full Helm chart for a Prefect v3 orchestration stack (prefect-server, flow-worker, orthanc-prefect, nginx) targeting local dev and AWS EKS with EFS storage."
+      - "Deployed a full observability stack (Prometheus, Grafana, Datadog, OpenTelemetry) with custom alerting, giving real-time visibility into AI inference pipeline performance and SLA compliance."
+      - "Configured HAProxy with loopback SSL termination and DNS-challenge Certbot for new domain onboarding without disrupting existing TCP-mode frontends."
+      - "Built an AI-powered cost optimization agent for predictive infrastructure cost estimation, enabling proactive capacity planning ahead of training and inference workloads."
+  - title: "DevOps Engineer"
+    company: "SHL Pvt Ltd"
+    dates: "May 2022 – Dec 2025"
+    bullets:
+      - "Designed and maintained CI/CD pipelines using Jenkins and Bamboo across 10+ microservices, reducing average deployment times 30% and enabling daily release cadence."
+      - "Built containerized application delivery using Docker, AWS ECS, EKS, and ECR, cutting deployment cycle time 25% and improving environment consistency across dev, staging, and prod."
+      - "Deployed and managed Terraform and Ansible configurations for multi-region AWS infrastructure, cutting provisioning time 60%."
+      - "Automated operational workflows with Bash and Python scripting (log rotation, AMI lifecycle, cost reports), reducing manual engineering intervention 40-50% per sprint."
+      - "Improved AWS CloudWatch monitoring and configured predictive auto-scaling policies, achieving 99% uptime SLA across production systems."
+      - "Reduced monthly cloud spend 20% through right-sizing, reserved instance planning, and auto-scaling strategies tied to business traffic patterns."
+      - "Implemented and tuned observability across Site24x7, Datadog, Prometheus, and Grafana for multi-service environments, enabling sub-5-minute incident detection."
+      - "Hardened security posture by deploying WAF, AWS Shield, IAM/SCP guardrails, SonarQube (SAST), Rapid7, and CrowdStrike EDR, achieving zero critical CVEs in production."
+      - "Administered Tomcat, Apache, and Nginx application servers, ensuring performance, SSL certificate management, and uptime for customer-facing workloads."
+      - "Led RCA and postmortem reviews for high-severity incidents, establishing runbooks that cut MTTR 35%."
+
+projects:
+  - name: "SliceMatic (PizzaFlow) — Full-Stack AI Ordering Platform"
+    context: "FDE Academy Applied Project, Batch C2"
+    stack: "LangChain, OpenRouter, Supabase, Vercel, n8n, Multimodal Models, Replit API Generation, Node.js/docx"
+    links:
+      live: "slice-matic-neon.vercel.app"
+      repo: "github.com/rudra2027/SliceMatic"
+    bullets:
+      - "Worked within a 5-person team to replace a real pizza business's error-prone, unvalidated Google Form ordering process with a production-grade system, from client discovery through live deployment."
+      - "Owned the Stage 1 client discovery deliverable: stakeholder conversations, pain-point mapping, and a structured Discovery & Scope document via a Node.js docx pipeline."
+      - "Contributed to Stage 2 MVP validation/pricing logic: runtime menu loading, discount/GST calculation, defensive handling of all 8 required edge cases with zero unhandled exceptions."
+      - "Contributed to Stage 3 full-stack build: Vercel frontend, Supabase Postgres backend with normalized schema, Supabase Auth admin view, and an OpenRouter/LangChain AI feature — live and demoed to a simulated client."
+  - name: "Multi-Cloud Golden Image Automation"
+    stack: "Packer, Terraform, AWS, Azure, GCP"
+    bullets:
+      - "Built a unified image pipeline producing hardened, compliance-ready AMIs, VHDs, and GCP images, eliminating manual provisioning and ensuring configuration parity."
+  - name: "Containerized NFS-Ganesha Storage Solution"
+    stack: "Docker, Kubernetes, NFS-Ganesha, Longhorn"
+    bullets:
+      - "Replaced expensive cloud-native storage with a containerized NFS-Ganesha cluster on bare-metal Kubernetes, cutting storage costs 40% with zero-downtime HA-capable migration."
+  - name: "Prefect v3 Orchestration on EKS"
+    stack: "Helm, Prefect v3, AWS EKS, EFS, Kubernetes"
+    bullets:
+      - "Built a production-ready Helm chart for the full Prefect v3 stack with EFS-backed persistent storage, enabling scalable ML pipeline orchestration on EKS."
+
+education:
+  - degree: "Advanced Certification in Forward Deployed Engineering — FDE Academy, Applied AI Engineering track"
+    dates: "June 2025 – Present"
+  - degree: "Postgraduate Certification, Forward Deployed AI Engineering — IIT Roorkee"
+    dates: "In Progress"
+  - degree: "B.Tech, Computer Science & Engineering — Lovely Professional University, Punjab"
+    dates: "June 2022"

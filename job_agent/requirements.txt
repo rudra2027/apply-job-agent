@@ -1,0 +1,14 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+apscheduler==3.10.4
+anthropic==0.34.2
+httpx==0.27.2
+pyyaml==6.0.2
+python-dotenv==1.0.1
+tenacity==9.0.0
+beautifulsoup4==4.12.3
+reportlab==4.2.5
+# playwright is NOT installed by default anymore — the four modules that used it
+# (src/sources/linkedin.py, naukri.py, instahyre.py, hirist.py) were removed from the
+# active pipeline. Uncomment below only if you knowingly re-enable one of them.
+# playwright==1.47.0
